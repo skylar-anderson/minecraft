@@ -1,0 +1,218 @@
+:root {
+  color-scheme: dark;
+  --bg-top: #12344a;
+  --bg-bottom: #5e8b56;
+  --hud-bg: rgba(9, 18, 27, 0.6);
+  --hud-border: rgba(255, 255, 255, 0.16);
+  --hud-copy: #f8f4ea;
+  --hud-muted: rgba(248, 244, 234, 0.72);
+  --accent: #f4b942;
+  --accent-strong: #d17b1f;
+  --shadow: rgba(0, 0, 0, 0.35);
+  font-family: "Trebuchet MS", "Avenir Next", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top, rgba(255, 236, 191, 0.18), transparent 32%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+  color: var(--hud-copy);
+}
+
+button {
+  font: inherit;
+}
+
+.game-shell {
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(166, 211, 255, 0.25), transparent 38%),
+    linear-gradient(180deg, rgba(13, 42, 59, 0.24), transparent 58%);
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.vignette {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, transparent 52%, rgba(0, 0, 0, 0.36) 100%);
+}
+
+#crosshair {
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  transform: translate(-50%, -50%);
+}
+
+#crosshair::before,
+#crosshair::after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.35);
+}
+
+#crosshair::before {
+  top: 10px;
+  left: 0;
+  width: 22px;
+  height: 2px;
+}
+
+#crosshair::after {
+  top: 0;
+  left: 10px;
+  width: 2px;
+  height: 22px;
+}
+
+.hud {
+  pointer-events: none;
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  max-width: min(44rem, calc(100vw - 2rem));
+}
+
+.hud-chip {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--hud-border);
+  border-radius: 999px;
+  background: var(--hud-bg);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px var(--shadow);
+}
+
+.hud-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hud-muted);
+}
+
+.hud-value {
+  font-family: "Courier New", monospace;
+  font-size: 0.92rem;
+}
+
+.start-screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background:
+    linear-gradient(135deg, rgba(7, 17, 22, 0.72), rgba(20, 47, 39, 0.34)),
+    radial-gradient(circle at top, rgba(255, 210, 103, 0.12), transparent 36%);
+}
+
+.start-screen.hidden {
+  display: none;
+}
+
+.start-card {
+  width: min(32rem, 100%);
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 1.5rem;
+  background: rgba(10, 20, 24, 0.66);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(14px);
+}
+
+.start-card h1 {
+  margin: 0.3rem 0 0.8rem;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 0.96;
+}
+
+.start-card p {
+  margin: 0;
+  line-height: 1.45;
+  color: var(--hud-copy);
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.control-copy {
+  margin-top: 0.85rem !important;
+  color: var(--hud-muted) !important;
+  font-size: 0.95rem;
+}
+
+.start-button {
+  margin-top: 1.2rem;
+  padding: 0.85rem 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #1f1406;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 16px 30px rgba(173, 104, 25, 0.35);
+}
+
+.mobile-note {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  display: none;
+  padding: 0.75rem 0.9rem;
+  border-radius: 1rem;
+  background: rgba(7, 16, 21, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--hud-muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .hud {
+    gap: 0.5rem;
+  }
+
+  .hud-chip {
+    width: calc(50% - 0.25rem);
+    border-radius: 1rem;
+  }
+
+  .mobile-note {
+    display: block;
+  }
+}
+
